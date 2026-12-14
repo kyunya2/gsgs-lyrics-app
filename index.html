@@ -37,7 +37,7 @@ h1,h2,h3{margin:0;line-height:1.25;text-wrap:balance}
 .logo span{color:var(--ink)}
 .hd .sb{margin-left:auto;display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:99px;background:var(--bg2);color:var(--soft);font-size:14px;text-decoration:none;flex:0 1 220px}
 .tabs{position:fixed;bottom:0;left:0;right:0;z-index:6;background:var(--bg);border-top:1px solid var(--line)}
-.tabs nav{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tabs nav{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 12px;font-size:11.5px;color:var(--soft);text-decoration:none;min-height:56px}
 .tabs a.on{color:var(--g);font-weight:700}
 .tabs svg{width:24px;height:24px}
@@ -127,6 +127,7 @@ h1,h2,h3{margin:0;line-height:1.25;text-wrap:balance}
   </form>
   <div class="quick">
     <a href="#test"><b>ㄳㄳ 테스트</b><span class="small">듣기 타입 · 취향 나이 · 월드컵</span></a>
+    <a href="#me" style="grid-column:1/-1"><b>내 취향 프로필</b><span class="small">테스트 결과로 맞춤 추천 · 들은 곡 기록</span></a>
     <a href="#find"><b>가사로 노래 찾기</b><span class="small">기억나는 가사 한 줄로</span></a>
   </div>
 
@@ -371,11 +372,31 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:700;min-height:44px;d
     <div class="box" id="rdata"></div>
     <div class="lab" id="rsh">추천곡</div>
     <ol class="list" id="rsongs"></ol>
+    <a class="mlink" href="#me">내 프로필에 저장했어요 · 보러 가기 ›</a>
     <div class="row"><button class="gbtn" id="again">다시 하기</button><button class="obtn" id="copy">결과 문구 복사</button><button class="obtn" id="other">다른 테스트</button><span class="small" id="cmsg" aria-live="polite"></span></div>
     <details id="rlogw"><summary>내가 답한 질문 보기</summary><ol class="log" id="rlog"></ol></details>
   </section>
 </main>
 
+<style>
+.hb{width:30px;height:30px;margin-left:6px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--soft);font-weight:900;font-size:14px;cursor:pointer;vertical-align:middle;line-height:1}
+.hb.on{background:var(--g);border-color:var(--g);color:#fff}
+.mecard{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:17/10;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.mecard svg{position:absolute;inset:0;width:100%;height:100%}
+.mcin{position:relative;padding:20px 22px;height:100%;display:flex;flex-direction:column;gap:3px;box-sizing:border-box;text-shadow:0 1px 3px rgba(0,0,0,.25)}
+.mck{font-size:12px;font-weight:700;opacity:.85;letter-spacing:.04em}.mcn{font-size:26px;font-weight:900;margin-top:auto}
+.mct{font-size:15px;font-weight:700}.mca{font-size:13px;opacity:.92}.mtags{font-size:14px;font-weight:800;margin-top:4px}.mcf{font-size:12.5px;opacity:.9}
+.meprog{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.meprog i{display:block;height:100%;background:var(--g)}
+.melist{list-style:none;margin:8px 0 0;padding:0}.melist li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.melist li>span{display:flex;flex-direction:column;gap:2px;min-width:0}.melist .obtn{flex:none;text-decoration:none;display:inline-flex;align-items:center;min-height:38px;font-size:13px}
+.mefld{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.mefld label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--soft)}
+.mefld input,.mefld select{height:42px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;font-size:15px;min-width:0}
+.linkbtn{border:0;background:none;color:var(--soft);text-decoration:underline;cursor:pointer;font-size:12.5px;padding:0}
+</style>
+<main id="me" class="pg" hidden>
+  <h2 class="sec" style="margin-top:0">내 취향 프로필</h2>
+  <div id="meout"><p class="small">불러오는 중…</p></div>
+</main>
 <p class="small" style="text-align:center;padding:0 16px">1980~2025 멜론 차트 30,587곡의 가사 태그 데이터로 동작해요. 가사 원문은 담지 않았어요.</p>
 </div>
 
@@ -384,6 +405,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:700;min-height:44px;d
   <a href="#find" data-t="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>가사 찾기</a>
   <a href="#rec" data-t="rec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>추천</a>
   <a href="#test" data-t="test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>테스트</a>
+  <a href="#me" data-t="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.4-7 8-7s7 2.5 8 7"/></svg>내 취향</a>
 </nav></div>
 
 
@@ -445,14 +467,14 @@ let LW=null;
 let D=null,SONGS=[],TAGS=[],WORDS=[],DF=[],N=0,ACNT={},LYR=null,LYRERA="";
 
 /* ---------- 탭 ---------- */
-const PAGES=["home","find","rec","test"];
+const PAGES=["home","find","rec","test","me"];
 function route(){const h=location.hash.slice(1);const p=PAGES.includes(h)?h:"home";PAGES.forEach(x=>$(x).hidden=x!==p);document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.t===p));window.scrollTo(0,0)}
 addEventListener("hashchange",route);route();
 
 /* ---------- 공통 ---------- */
 const art=s=>{let h=0;for(const c of s.title)h=(h*7+c.charCodeAt(0))%360;return`<span class="art" style="background:linear-gradient(135deg,hsl(${h} 62% 52%),hsl(${(h+40)%360} 58% 34%))" aria-hidden="true">${esc(s.title[0]||"♪")}</span>`};
 const topTags=(s,n)=>Object.entries(s.tags).sort((a,b)=>b[1]-a[1]).slice(0,n);
-const row=(s,i,extra,side)=>`<li class="song">${i!=null?`<span class="rk">${i}</span>`:"<span></span>"}${art(s)}<span><div class="t">${esc(s.title)}</div><div class="a">${esc(s.artist)} · ${s.year}</div>${extra?`<div class="w">${extra}</div>`:""}</span><span class="side">${side||""}</span></li>`;
+const row=(s,i,extra,side)=>`<li class="song">${i!=null?`<span class="rk">${i}</span>`:"<span></span>"}${art(s)}<span><div class="t">${esc(s.title)}</div><div class="a">${esc(s.artist)} · ${s.year}</div>${extra?`<div class="w">${extra}</div>`:""}</span><span class="side">${side||""}${hb(s)}</span></li>`;
 const decade=y=>y<1990?"1980년대":y<2000?"1990년대":y<2010?"2000년대":y<2020?"2010년대":"2020년대";
 const half=y=>{const a=y-y%5;return`${a}~${Math.min(a+4,2025)}년`};
 const norm=s=>String(s).toLowerCase().replace(/[^0-9a-z가-힣]/g,"");
@@ -524,10 +546,11 @@ async function load(){
   const pop={};
   SONGS=D.songs.map(x=>{const tags={},words={};let sum=0,cap=0;if(x[3])x[3].split(",").forEach(p=>{const[a,b]=p.split(":");tags[TAGS[+a]]=+b;sum+=+b;cap+=Math.min(+b,5)});if(x[4])x[4].split(",").forEach(p=>{const[a,b]=p.split(":");words[+a]=+b;DF[+a]++});const s={year:1980+x[0],artist:D.artists[x[1]],title:x[2],tags,words,sum,cap};const k=key(s.artist,s.title);pop[k]=(pop[k]||0)+1;s.k=k;if(x.length>5){if(x[5]>=0){s.genre=D.genres[x[5]];if(!META[s.artist])META[s.artist]={};if(!META[s.artist].genre)META[s.artist].genre=s.genre}s.pop0=x[6];s.hit=!!x[7];s.sid=x[8]||""}return s});
   SONGS.forEach(s=>{s.pop=s.pop0!=null?s.pop0:pop[s.k];s.junk=JUNK.test(s.title);s.tph=phon(s.title.replace(/\s*\(.*?\)\s*/g," "));s.tphc=s.tph.replace(/(.)\1+/g,"$1");s.tphL=phon(s.title.replace(/[^a-zA-Z\s]/g," "));s.tphK=phon(s.title.replace(/[^가-힣\s]/g," "));s.tph2=(s.title.match(/\(([^)]*)\)/)||[])[1];s.tph2=s.tph2?phon(s.tph2):"";ACNT[s.artist]=(ACNT[s.artist]||0)+1});
-  N=SONGS.length;initHome();initRec();ageMode();$("cnt").textContent=N.toLocaleString()+"곡";loadLW().then(loadIX);loadMB();restoreLyr();
+  N=SONGS.length;initHome();initRec();ageMode();$("cnt").textContent=N.toLocaleString()+"곡";loadLW().then(loadIX);loadMB();loadHint();restoreLyr();meRestore().then(()=>{if(ME.mbti&&!$("rmbti").value){$("rmbti").value=ME.mbti;$("rmbti").dispatchEvent(new Event("change"))}});
 }
 /* 곡별 가사 단어 묶음 (순서 없는 단어 횟수만, 가사 원문은 없음) */
 /* 팀 데이터: 곡별 MBTI 축(I/E·S/N·P/J)과 사랑 점수 백분위 */
+let HINT={};async function loadHint(){try{HINT=await(await fetch("hint.json")).json()}catch(e){}}
 async function loadMB(){try{const j=await(await fetch("mb.json")).json();j.v.split(";").forEach((r,i)=>{const s=SONGS[i];if(!s)return;const[a,b,c,d]=r.split(",").map(x=>x===""?null:+x);s.ax={i:a,s:b,p:c,l:d}})}catch(e){}}
 async function loadLW(){try{const j=await(await fetch("lyw.json")).json();LW={v:j.v,n:j.n,idf:j.df.map(d=>Math.log(j.n/(1+d)))};j.s.forEach((x,i)=>{const s=SONGS[i];if(!s)return;s.lw={};if(x)x.split(",").forEach(p=>{const[a,b]=p.split(":");s.lw[+a]=+b})});LW.cnt=SONGS.filter(s=>s.lw&&Object.keys(s.lw).length).length;$("rtext").dispatchEvent(new Event("input"))}catch(e){}}
 
@@ -543,7 +566,9 @@ window.GSGS_SIM=(n,mode)=>{const cnt={},sub={};const save=[H,seed];
 window.GSGS_REC=()=>{recGo();return RANK.slice(0,5).map(x=>x.s.artist+' - '+x.s.title+' ['+(x.s.ax?[x.s.ax.i,x.s.ax.s,x.s.ax.p,x.s.ax.l].join('/'):'')+']')};
 window.GSGS_AGE=(n,know)=>{const out={};for(let k=0;k<n;k++){AG={score:BINS.map(()=>[]),hist:[],usedK:new Set(),round:0};
   while(AG.round<ROUNDS){const b=ageNext();const v=know(b);AG.score[b].push(v);AG.round++}
-  const {w,tw}=center(),mid=i=>(BINS[i][0]+BINS[i][1])/2,cy=tw?w.reduce((a,v,i)=>a+v*mid(i),0)/tw:2023;const age=Math.max(14,Math.min(65,Math.round(NOW_Y-cy+16)));out[age]=(out[age]||0)+1}return out};
+  const {w,tw}=center(),mid=i=>(BINS[i][0]+BINS[i][1])/2,cy=tw?w.reduce((a,v,i)=>a+v*mid(i),0)/tw:2023;const age=Math.max(12,Math.min(65,Math.round(NOW_Y-cy+13)));out[age]=(out[age]||0)+1}return out};
+window.GSGS_POOL=n=>BINS.map((x,b)=>pool(b).slice(0,n).map(s=>[s.k,s.artist,s.title,s.year]));
+window.GSGS_HQ=()=>{AG={score:BINS.map(()=>[]),hist:[],usedK:new Set(),round:0};const r=[];for(let b=0;b<9;b++)for(let i=0;i<3;i++){const q=makeQ(b);if(q){AG.usedK.add(q.s.k);r.push(b+" "+q.s.title+" | "+q.sn.html.slice(0,40))}}return r.join("\n")};
 window.GSGS={search:q=>search(q),find:q=>{findStart(q);return F},analyze:t=>analyze(t),songs:()=>SONGS,ready:()=>!!(IX&&LW)};
 load().catch(e=>{$("chart").innerHTML=`<li class="load">데이터를 불러오지 못했어요. (${esc(e.message)})</li>`});
 
@@ -875,7 +900,7 @@ function drawLove(){const v=+$("rlove").value,w=v/5,X=t=>20+t*260,Y=f=>112-f/1.8
   $("rlovew").innerHTML=Math.abs(w-.5)<.01?"<b>2.5 = 상관없음</b> · 사랑 노래든 아니든 똑같이 봐요":`사랑 노래 점수 <b>×${fl.toFixed(1)}</b> · 사랑 아닌 노래 점수 <b>×${fn.toFixed(1)}</b>`}
 $("rlove").addEventListener("input",drawLove);drawLove();
 $("rmbti").innerHTML+=Object.keys(MBTI).sort().map(k=>`<option>${k}</option>`).join("");
-$("rmbti").addEventListener("change",()=>{const m=MBTI[$("rmbti").value];$("rmbtiw").innerHTML=m?`${esc($("rmbti").value)} → ${m.top.map(t=>"<b>#"+esc(t)+"</b>").join(" ")}<br>설명글 근거: ${m.top.flatMap(t=>m.ev[t]||[]).slice(0,6).map(esc).join(", ")||"4개 지표 기본값"}<br>가사 성향: ${esc($("rmbti").value[0])}·${esc($("rmbti").value[1])}·${esc($("rmbti").value[3])} 쪽 단어가 많은 곡 우선 (T/F는 가사로 판단하기 어려워 제외)`:""});
+$("rmbti").addEventListener("change",()=>{if($("rmbti").value&&ME&&ME.mbti!==$("rmbti").value){ME.mbti=$("rmbti").value;meSave()}else if($("rmbti").value&&!ME){meLoad();ME.mbti=$("rmbti").value;meSave()}const m=MBTI[$("rmbti").value];$("rmbtiw").innerHTML=m?`${esc($("rmbti").value)} → ${m.top.map(t=>"<b>#"+esc(t)+"</b>").join(" ")}<br>설명글 근거: ${m.top.flatMap(t=>m.ev[t]||[]).slice(0,6).map(esc).join(", ")||"4개 지표 기본값"}<br>가사 성향: ${esc($("rmbti").value[0])}·${esc($("rmbti").value[1])}·${esc($("rmbti").value[3])} 쪽 단어가 많은 곡 우선 (T/F는 가사로 판단하기 어려워 제외)`:""});
 
 /* ---------- 테스트 공통 ---------- */
 function showPick(){["tstart","astart","tquiz","tres","wcstart","wcplay","wcwin"].forEach(x=>$(x).hidden=true);$("tpick").hidden=false}
@@ -915,7 +940,8 @@ function wcEnd(s){
   $("wcwin").innerHTML=`<p class="small" style="margin:0">${WC.year}년 나의 최애 곡</p><div class="pick" style="margin-top:12px">${art(s)}<div><div class="t">${esc(s.title)}</div><div class="a">${esc(s.artist)} · ${s.year}</div></div></div>
   <div class="box"><b>결승 상대</b>'${esc(fin.title)}' · ${esc(fin.artist)}${tg?`<br>가사 태그: ${tg}`:""}</div>
   <a class="ytbig" href="${ytUrl(s)}" target="_blank" rel="noopener">▶ 유튜브에서 바로 듣기</a>${s.sid?`<div style="text-align:center;margin-top:10px">${melonLink(s)}</div>`:""}
-  <div class="row" style="margin-top:16px"><button class="gbtn" id="wcagain">다른 해로 다시</button><button class="obtn" id="wcother">다른 테스트</button></div>`;
+  <div class="row" style="margin-top:16px"><button class="gbtn" id="wcagain">다른 해로 다시</button><button class="obtn" id="wcother">다른 테스트</button></div><a class="mlink" href="#me">내 프로필에 저장했어요 · 보러 가기 ›</a>`;
+  meSetWc(WC.year,s);
   $("wcwin").hidden=false;$("wcagain").onclick=()=>{$("wcwin").hidden=true;$("wcstart").hidden=false};$("wcother").onclick=showPick;scrollTo({top:0});
 }
 $("other").addEventListener("click",showPick);
@@ -1061,6 +1087,7 @@ function typeShow(d){
     data,songTitle:"이 타입에게 추천하는 곡",songs,
     log:H.map(h=>{const q=ALLQ().find(x=>x[0]===h.id);return`<li>${esc(q?q[1]:"둘 중 캡처해서 프사 하고 싶은 가사는?")} — <b>${esc(label(h.id,h.v))}</b></li>`}).join(""),
     copy:`나의 ㄳㄳ 결과: ${title} (${R.nick}) — "${R.quote}"`,again:typeBegin});
+  meSetType(d,title,R.nick);
 }
 function typeBegin(){if(!D){$("tstart").querySelector("p").textContent="데이터를 불러오는 중이에요. 잠시 뒤 다시 눌러 주세요.";return}H=[];seed=1+Math.floor(Math.random()*9000);lastSay="1980년부터 2025년까지 차트 곡 30,101곡을 듣고 왔어요. 이제 당신 차례예요.";$("tstart").hidden=true;$("tres").hidden=true;$("tquiz").hidden=false;$("tpick").hidden=true;render()}
 $("tbegin").addEventListener("click",typeBegin);
@@ -1101,10 +1128,11 @@ function snippet(s){
   const part=w.slice(st,st+n);
   return{html:mask(part.slice(0,6).join(" "))+"<br>"+mask(part.slice(6).join(" ")),kind:useChorus?`후렴 (가사에서 ${bm}번 반복되는 구절)`:"첫 소절"};
 }
+const RUDE=/^(존나|졸라|씨발|시발|씨바|개새|새끼|병신|좆|썅|지랄|닥쳐|꺼져|엿)/;
 function wordHint(s){
   if(s.lw&&LW&&Object.keys(s.lw).length>=6){
     const t=norm(s.title);
-    const ws=Object.entries(s.lw).filter(([i])=>!t.includes(norm(LW.v[i]).replace(/다$/,""))).sort((a,b)=>LW.idf[b[0]]*(1+Math.log(b[1]))-LW.idf[a[0]]*(1+Math.log(a[1]))).slice(0,6).map(([i,c])=>`${esc(LW.v[i])}×${c}`);
+    const ws=Object.entries(s.lw).filter(([i])=>!t.includes(norm(LW.v[i]).replace(/다$/,""))&&!RUDE.test(LW.v[i])).sort((a,b)=>LW.idf[b[0]]*(1+Math.log(b[1]))-LW.idf[a[0]]*(1+Math.log(a[1]))).slice(0,6).map(([i,c])=>`${esc(LW.v[i])}×${c}`);
     return{html:`이 노래 가사에만 유독 많이 나오는 단어<br><b>${ws.join(" · ")}</b>`,kind:`흔한 단어(사랑·너…)는 빼고, 이 곡에서 특히 눈에 띄는 단어만 골랐어요`};
   }
   const ws=Object.entries(s.words).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([i,c])=>`${esc(WORDS[i])}×${c}`);
@@ -1115,10 +1143,10 @@ function pool(b){
   return SONGS.filter(s=>s.year>=lo&&s.year<=hi&&!s.junk&&(s.lyr||(s.lw&&Object.keys(s.lw).length>=6)||Object.keys(s.words).length>=3)).sort((a,c)=>(!!c.lyr-!!a.lyr)||(!!c.hit-!!a.hit)||c.pop-a.pop||c.sum-a.sum).filter(s=>!seen.has(s.k)&&seen.add(s.k));
 }
 function makeQ(b){
-  const p=pool(b),cand=p.filter(s=>!AG.usedK.has(s.k)).slice(0,40);if(!cand.length)return null;
+  const p=pool(b),c0=p.filter(s=>!AG.usedK.has(s.k)),c1=LYR?c0:c0.filter(s=>HINT[s.k]),cand=(c1.length?c1:c0).slice(0,40);if(!cand.length)return null;
   for(let tries=0;tries<10;tries++){
     const s=cand[Math.floor(Math.random()*Math.min(cand.length,25))];
-    const sn=s.lyr?snippet(s):wordHint(s);if(!sn)continue;
+    const sn=s.lyr?snippet(s):HINT[s.k]?{html:esc(HINT[s.k]),kind:"가사 내용을 풀어 쓴 힌트"}:wordHint(s);if(!sn)continue;
     const others=[];for(const o of p.slice(0,80).sort(()=>Math.random()-.5)){if(o.artist!==s.artist&&norm(o.title)!==norm(s.title)&&!others.some(x=>x.artist===o.artist)){others.push(o);if(others.length===3)break}}
     if(others.length<3)continue;
     const opts=[s,...others].sort(()=>Math.random()-.5);
@@ -1163,7 +1191,7 @@ function ageUndo(){const h=AG.hist.pop();if(!h)return;AG.score[h.b].pop();AG.use
 function ageShow(){
   cur=null;const {w,tw,c}=center(),k=AG.score.map(a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null);
   const mid=i=>(BINS[i][0]+BINS[i][1])/2,cy=tw?w.reduce((a,v,i)=>a+v*mid(i),0)/tw:2023;
-  const age=Math.max(14,Math.min(65,Math.round(NOW_Y-cy+16)));
+  const age=Math.max(12,Math.min(65,Math.round(NOW_Y-cy+13)));
   const strong=k.map((v,i)=>[v,i]).filter(([v])=>v!=null&&v>=.5).map(([,i])=>i);
   const wide=strong.length>=5,none=tw===0,er=ERA_RES.find(r=>cy<r[0]);
   const title=none?"차트 밖 자유로운 영혼":wide?"시대 초월 고막":er[1];
@@ -1178,12 +1206,118 @@ function ageShow(){
     desc:`실제 나이와 다르다면, 당신의 고막이 실제보다 젊거나 노련한 거예요. 가사를 잘 맞힌 전성기는 ${peak}로 보여요.`,pair:null,
     meterTitle:"시대별 가사 맞히기 점수",meter:meters(BINS.map((b,i)=>({k:i,n:`${b[0]}~${String(b[1]).slice(2)}`,p:k[i]==null?0:Math.round(k[i]*100)})).filter((m,i)=>k[i]!=null),pb),
     key:clue?`<b>결정적 단서</b>${clue.s.year}년 「${esc(clue.s.title)}」(${esc(clue.s.artist)}) 가사를 보자마자 맞힌 순간, 취향 나이가 들통났어요.`:`<b>결정적 단서</b>'처음 보는 가사예요'를 연달아 누른 그 패기.`,
-    data:`<b>어떻게 계산했나요?</b>${N.toLocaleString()}곡 중 여러 해 차트에 오른 곡을 시기별로 뽑아 ${hasLyr()?"첫 소절이나 후렴(가사에서 가장 많이 반복되는 줄), 가사가 없는 시기는 가사에 많이 나온 단어":"가사에 많이 나온 단어"}를 보여드렸어요. 맞히면 1점, 들어봤으면 0.5점으로 시기별 점수를 내고, 점수가 높은 시기를 '취향의 중심'으로 봤어요. 보통 노래 취향이 자리 잡는 16살을 기준으로 나이를 셌어요.`,
+    data:`<b>어떻게 계산했나요?</b>${N.toLocaleString()}곡 중 여러 해 차트에 오른 곡을 시기별로 뽑아 ${hasLyr()?"첫 소절이나 후렴(가사에서 가장 많이 반복되는 줄)":"가사 내용을 한 줄로 풀어 쓴 힌트"}를 보여드렸어요. 맞히면 1점, 들어봤으면 0.5점으로 시기별 점수를 내고, 점수가 높은 시기를 '취향의 중심'으로 봤어요. 노래를 스스로 찾아 듣기 시작하는 13살쯤을 기준으로 나이를 셌어요.`,
     songTitle:`${lo}~${hi}년, 그 시절 놓쳤을지도 모르는 곡`,songs,
     log:AG.hist.map(h=>`<li>${h.s.year}년 「${esc(h.s.title)}」 ${esc(h.s.artist)} — <b>${h.res}</b></li>`).join(""),
     copy:none?"ㄳㄳ가 내 노래 취향 나이를 측정하지 못했다…":`내 노래 취향 나이는 ${age}살! (${title}, ${ROUNDS}문제 중 ${right.length}개 정답) — ㄳㄳ`,again:ageBegin});
+  meSetAge(none?null:age,title,none?null:Math.round(cy)-5,none?null:Math.round(cy)+5);
 }
 $("abegin").addEventListener("click",ageBegin);
+
+
+/* ---------- 내 프로필: 테스트 결과 + 들은 노래 기록 (이 브라우저에만 저장) ---------- */
+const MEKEY="gsgs_me_v1";
+let ME=null;
+function meBlank(){return{nick:"",birth:null,mbti:"",type:null,age:null,wc:{},heard:{},seed:1+Math.floor(Math.random()*9999)}}
+function meLoad(){if(ME)return ME;try{ME=JSON.parse(localStorage.getItem(MEKEY)||"null")}catch(e){ME=null}if(!ME||typeof ME!=="object")ME=meBlank();ME.wc=ME.wc||{};ME.heard=ME.heard||{};if(!ME.seed)ME.seed=1;return ME}
+function meSave(){try{localStorage.setItem(MEKEY,JSON.stringify(ME))}catch(e){}IDB.set("me",ME).catch(()=>{})}
+async function meRestore(){meLoad();let has=false;try{has=!!localStorage.getItem(MEKEY)}catch(e){}if(!has){try{const v=await IDB.get("me");if(v&&typeof v==="object"){ME=Object.assign(meBlank(),v)}}catch(e){}}if(location.hash==="#me")meDraw()}
+let KMAP=null;const byK=k=>{if(!KMAP){KMAP=new Map();SONGS.forEach(s=>{if(!KMAP.has(s.k))KMAP.set(s.k,s)})}return KMAP.get(k)};
+const heard=k=>!!meLoad().heard[k];
+const hb=s=>`<button type="button" class="hb${heard(s.k)?" on":""}" data-hk="${esc(s.k)}" aria-pressed="${heard(s.k)}" aria-label="${esc(s.title)} 들었어요 기록" title="들었어요">✓</button>`;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-hk]");if(!b)return;e.stopPropagation();meLoad();const k=b.dataset.hk;
+  if(ME.heard[k])delete ME.heard[k];else ME.heard[k]=Date.now();meSave();
+  document.querySelectorAll(`[data-hk="${CSS.escape(k)}"]`).forEach(x=>{x.classList.toggle("on",!!ME.heard[k]);x.setAttribute("aria-pressed",!!ME.heard[k])});
+  if(!$("me").hidden&&b.closest("#me"))meDraw(true)},true);
+
+/* 테스트가 끝나면 프로필에 담기 */
+function meSetType(d,title,nick){meLoad();const ex={};if(d.type==="M")ex.tag=d.ex.m3;if(d.type==="F")ex.artist=d.ex.f1;if(d.type==="T")ex.era=d.ex.t2;
+  ME.type={t:d.type,sub:d.sub,title,nick,ex,at:Date.now()};meSave()}
+function meSetAge(age,title,lo,hi){meLoad();ME.age={age,title,lo,hi,at:Date.now()};meSave()}
+function meSetWc(year,s){meLoad();ME.wc[year]=s.k;meSave()}
+
+/* 프로필 취향 = 테스트 결과 + MBTI + 월드컵 최애곡 + 들은 노래 */
+function meTaste(){meLoad();const want={},src=[];const add=(o,w)=>{const mx=Math.max(...Object.values(o),1e-9);for(const t in o)want[t]=(want[t]||0)+w*o[t]/mx};
+  const T=ME.type;
+  if(T){if(T.t==="L"&&SUBMAP[T.sub]){add(SUBMAP[T.sub],2);src.push("듣기 타입")}
+    else if(T.t==="M"&&T.ex.tag){add({[T.ex.tag]:1},2);src.push("듣기 타입")}
+    else if(T.t==="F"&&T.ex.artist){const tc={};SONGS.filter(s=>s.artist===T.ex.artist).forEach(s=>{for(const k in s.tags)tc[k]=(tc[k]||0)+s.tags[k]});if(Object.keys(tc).length){add(tc,1.5);src.push("최애 가수")}}}
+  const mb=MBTI[ME.mbti];if(mb){add(mb.v,1);src.push("MBTI")}
+  const wcs=Object.values(ME.wc).map(byK).filter(Boolean);wcs.forEach(s=>add(s.tags,1));if(wcs.length)src.push("월드컵 최애곡");
+  const hs=Object.keys(ME.heard).map(byK).filter(Boolean);if(hs.length){const tc={};hs.forEach(s=>{for(const k in s.tags)tc[k]=(tc[k]||0)+Math.min(s.tags[k],5)});add(tc,Math.min(1.5,.3*hs.length));src.push("들은 노래")}
+  return{want,src}}
+function meEra(s){const A=ME.age,T=ME.type;let f=1;
+  if(A&&A.lo){const c=(A.lo+A.hi)/2,d=Math.abs(s.year-c);f*=d<=5?1.35:d<=10?1.1:.85}
+  if(T&&T.t==="T"&&T.ex.era)f*=decade(s.year)===T.ex.era?1.3:.9;return f}
+let MEREC=[],MEPOS=0;
+function meRec(){const{want}=meTaste();const ks=Object.keys(want);if(!ks.length&&!ME.age){MEREC=[];return}
+  const nu=Math.sqrt(ks.reduce((a,t)=>a+want[t]*want[t],0))||1,wset=new Set(ks),skip=new Set([...Object.keys(ME.heard),...Object.values(ME.wc)]);
+  MEREC=SONGS.filter(s=>!s.junk&&s.cap>=3&&!skip.has(s.k)).map(s=>{let sc=0,hit=0;for(const t in want)if(s.tags[t]){sc+=want[t]*Math.min(s.tags[t],5)/s.cap;hit++}
+    sc=sc/nu*(1+.25*Math.max(0,hit-1))+.06*Math.log(1+s.pop);sc*=meEra(s);
+    if(ME.mbti&&s.ax){const c=axFit(s,ME.mbti);if(c!=null)sc*=Math.max(.5,1+.6*(c-.5))}
+    return{s,sc,why:topTags(s,4).filter(([t])=>wset.has(t)).slice(0,2).map(([t])=>"#"+t).join(" ")}})
+    .sort((a,b)=>b.sc-a.sc).filter(function(x){const k=norm(x.s.title);if(this.has(k))return false;this.add(k);return true},new Set()).slice(0,400);MEPOS=0}
+
+/* 프로필 카드 그래픽: 취향 태그로 색을 정하고, seed로 무늬를 섞어요 */
+const TAGHUE={"설레는":330,"행복한":45,"사랑":350,"애정":340,"연인":0,"이별":220,"미련":250,"애절한":265,"그리운":200,"쓸쓸한":210,"슬픈":225,"외로운":235,"추억":30,"자연":120,"밤":240,"인생":160,"극복":140,"적극적인":15,"신나는":20,"사색적인":185,"낭만적인":300,"간절한":280,"소박한":90,"부모":35,"우정":55};
+function rnd(seed){let x=seed%2147483647;if(x<=0)x+=2147483646;return()=>(x=x*16807%2147483647)/2147483647}
+function meArt(tags){const r=rnd(ME.seed*97+7),h0=TAGHUE[tags[0]]!=null?TAGHUE[tags[0]]:Math.floor(r()*360),h1=TAGHUE[tags[1]]!=null?TAGHUE[tags[1]]:(h0+60)%360;
+  let shp="";const kind=ME.seed%3;for(let i=0;i<7;i++){const x=r()*340,y=r()*200,z=20+r()*70,h=i%2?h0:h1,o=(.18+r()*.3).toFixed(2);
+    shp+=kind===0?`<circle cx="${x|0}" cy="${y|0}" r="${z|0}" fill="hsl(${h} 80% 70%)" opacity="${o}"/>`:kind===1?`<rect x="${x|0}" y="${y|0}" width="${z|0}" height="${z|0}" rx="${(z/4)|0}" transform="rotate(${(r()*90)|0} ${x|0} ${y|0})" fill="hsl(${h} 80% 72%)" opacity="${o}"/>`
+      :`<path d="M${(x-z)|0} ${y|0} q${(z/2)|0} -${z|0} ${z|0} 0 t${z|0} 0" stroke="hsl(${h} 85% 75%)" stroke-width="${(4+r()*6)|0}" fill="none" stroke-linecap="round" opacity="${(+o+.2).toFixed(2)}"/>`}
+  return`<svg viewBox="0 0 340 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${h0} 62% 42%)"/><stop offset="1" stop-color="hsl(${h1} 58% 26%)"/></linearGradient></defs><rect width="340" height="200" fill="url(#mg)"/>${shp}</svg>`}
+
+function meDraw(keepRec){meLoad();if(!D){$("meout").innerHTML=`<p class="small">곡 데이터를 불러오는 중이에요…</p>`;return}
+  const{want,src}=meTaste(),top=Object.entries(want).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([t])=>t);
+  const done=[!!ME.type,!!ME.age,Object.keys(ME.wc).length>0],nd=done.filter(Boolean).length;
+  const realAge=ME.birth?NOW_Y-ME.birth+1:null,A=ME.age;
+  const ageLine=A?(A.age==null?"취향 나이 측정 불가":`취향 나이 ${A.age}살`+(realAge?` · 실제 ${realAge}살 (${A.age<realAge?`${realAge-A.age}살 젊은 귀`:A.age>realAge?`${A.age-realAge}살 노련한 귀`:"딱 맞음"})`:"")):"취향 나이 미측정";
+  const wcs=Object.entries(ME.wc).sort((a,b)=>a[0]-b[0]).map(([y,k])=>[y,byK(k)]).filter(x=>x[1]);
+  const hs=Object.entries(ME.heard).map(([k,t])=>[byK(k),t]).filter(x=>x[0]).sort((a,b)=>b[1]-a[1]);
+  if(!keepRec)meRec();
+  const recs=pickDiverse(MEREC,5,null,MEPOS);
+  const fmt=t=>{const d=new Date(t);return`${d.getMonth()+1}.${d.getDate()}`};
+  $("meout").innerHTML=`
+  <div class="mecard">${meArt(top)}<div class="mcin">
+    <div class="mck">ㄳㄳ 취향 프로필</div>
+    <div class="mcn">${esc(ME.nick||"이름 없는 리스너")}</div>
+    <div class="mct">${ME.type?esc(ME.type.title):"듣기 타입 미정"}${ME.mbti?" · "+esc(ME.mbti):""}</div>
+    <div class="mca">${esc(ageLine)}</div>
+    <div class="mtags">${top.slice(0,3).map(t=>"#"+esc(t)).join(" ")||"#취향_수집_중"}</div>
+    ${wcs.length?`<div class="mcf">최애곡 「${esc(wcs[wcs.length-1][1].title)}」</div>`:""}
+  </div></div>
+  <div class="row" style="margin-top:10px"><button class="obtn" id="meshuf">카드 무늬 바꾸기</button><button class="obtn" id="mecopy">프로필 문구 복사</button><span class="small" id="memsg" aria-live="polite"></span></div>
+
+  <h2 class="sec">취향 채우기 <span class="small">${nd}/3 테스트 완료</span></h2>
+  <div class="meprog"><i style="width:${Math.round(nd/3*100)}%"></i></div>
+  <ul class="melist">
+    <li><span><b>듣기 타입</b><span class="small">${ME.type?esc(ME.type.title+" · "+ME.type.nick):"아직 안 했어요"}</span></span><a class="obtn" href="#test" data-mego="type">${ME.type?"다시":"하러 가기"}</a></li>
+    <li><span><b>노래 취향 나이</b><span class="small">${A?esc(A.age==null?"측정 불가":A.age+"살 · "+A.title):"아직 안 했어요"}</span></span><a class="obtn" href="#test" data-mego="age">${A?"다시":"하러 가기"}</a></li>
+    <li><span><b>연도별 월드컵</b><span class="small">${wcs.length?wcs.map(([y,s])=>`${y} 「${esc(s.title)}」`).join(" · "):"아직 안 했어요"}</span></span><a class="obtn" href="#test" data-mego="wc">${wcs.length?"다른 해":"하러 가기"}</a></li>
+  </ul>
+  <div class="mefld"><label>닉네임<input id="menick" maxlength="16" value="${esc(ME.nick)}" placeholder="카드에 쓸 이름"></label>
+    <label>태어난 해<input id="mebirth" type="number" min="1940" max="${NOW_Y}" value="${ME.birth||""}" placeholder="예: 2004"></label>
+    <label>MBTI<select id="membti"><option value="">선택 안 함</option>${Object.keys(MBTI).sort().map(k=>`<option${k===ME.mbti?" selected":""}>${k}</option>`).join("")}</select></label></div>
+
+  <h2 class="sec">내 취향으로 추천 <button class="obtn" id="memore" style="min-height:36px;font-size:13px">다른 5곡</button></h2>
+  ${recs.length?`<p class="small" style="margin:0 0 4px">${esc(src.join(" + "))}${A&&A.lo?` + 취향 나이(${A.lo}~${A.hi}년 곡 우대)`:""}로 골랐어요. 들은 곡은 ✓를 누르면 기록되고 다음 추천에서 빠져요.</p>
+  <ol class="list">${recs.map((x,i)=>row(x.s,MEPOS+i+1,esc(x.why||"취향 태그와 가까운 곡"),`<a class="yt" href="${ytUrl(x.s)}" target="_blank" rel="noopener" aria-label="${esc(x.s.title)} 유튜브에서 듣기">▶</a>`)).join("")}</ol>`
+  :`<p class="small">테스트를 하나 하거나 MBTI를 고르면 추천이 시작돼요.</p>`}
+
+  <h2 class="sec">들은 노래 기록 <span class="small">${hs.length}곡</span></h2>
+  ${hs.length?`<ol class="list">${hs.slice(0,60).map(([s,t])=>row(s,null,`${fmt(t)}에 들음 · ${topTags(s,2).map(([x])=>"#"+esc(x)).join(" ")}`)).join("")}</ol>${hs.length>60?`<p class="small">최근 60곡만 보여요.</p>`:""}`
+  :`<p class="small">추천·차트·테스트 결과의 곡 옆 ✓를 누르면 여기에 쌓여요.</p>`}
+  <p class="small" style="margin-top:22px">프로필과 기록은 이 브라우저에만 저장돼요. 서버로 보내지 않아요. <button type="button" class="linkbtn" id="mereset">모두 지우기</button></p>`;
+  $("meshuf").onclick=()=>{ME.seed=1+Math.floor(Math.random()*9999);meSave();meDraw(true)};
+  $("mecopy").onclick=async()=>{const t=`나의 ㄳㄳ 프로필: ${ME.nick||"리스너"} · ${ME.type?ME.type.title:"타입 미정"} · ${ageLine} · ${top.slice(0,3).map(x=>"#"+x).join(" ")}`;try{await navigator.clipboard.writeText(t);$("memsg").textContent="복사했어요"}catch(e){$("memsg").textContent=t}};
+  $("memore").onclick=()=>{MEPOS+=5;if(MEPOS>=MEREC.length-5)MEPOS=0;meDraw(true)};
+  $("menick").onchange=e=>{ME.nick=e.target.value.trim();meSave();meDraw(true)};
+  $("mebirth").onchange=e=>{const v=+e.target.value;ME.birth=v>=1940&&v<=NOW_Y?v:null;meSave();meDraw(true)};
+  $("membti").onchange=e=>{ME.mbti=e.target.value;meSave();meDraw()};
+  $("mereset").onclick=()=>{if(!$("mereset").dataset.sure){$("mereset").dataset.sure=1;$("mereset").textContent="정말 지울까요? 한 번 더 누르세요";return}ME=meBlank();meSave();meDraw()};
+}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-mego]");if(!a)return;const g=a.dataset.mego;setTimeout(()=>{showPick();$("tpick").hidden=true;if(g==="type")$("tstart").hidden=false;else if(g==="wc")wcSetup();else{ageMode();$("astart").hidden=false}},0)});
+addEventListener("hashchange",()=>{if(location.hash==="#me")meDraw()});
 
 }
 
